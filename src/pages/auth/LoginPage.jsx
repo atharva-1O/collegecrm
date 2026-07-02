@@ -93,7 +93,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-[38px] text-text-secondary hover:text-text-primary"
+                  className="absolute right-3 top-[38px] text-text-secondary hover:text-primary transition-colors"
                 >
                   {showPassword ? <FiEyeOff /> : <FiEye />}
                 </button>
@@ -105,18 +105,17 @@ export default function LoginPage() {
 
             <div className="mt-6 pt-6 border-t border-border">
               <p className="text-xs text-text-secondary text-center mb-3">Quick demo login (password: 123456)</p>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-3 gap-2">
                 {[
                   { email: 'admin@gmail.com', label: 'Admin' },
                   { email: 'faculty@gmail.com', label: 'Faculty' },
                   { email: 'student@gmail.com', label: 'Student' },
-                  { email: 'parent@gmail.com', label: 'Parent' },
                 ].map((role) => (
                   <button
                     key={role.email}
                     type="button"
                     onClick={() => quickLogin(role.email)}
-                    className="px-3 py-2 text-xs font-medium rounded-xl border border-border hover:border-primary hover:text-primary transition-colors"
+                    className="px-3 py-2 text-xs font-medium rounded-xl border border-border hover:border-primary hover:bg-blue-50 dark:hover:bg-blue-900/10 hover:text-primary transition-colors"
                   >
                     {role.label}
                   </button>

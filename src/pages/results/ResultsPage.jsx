@@ -1,3 +1,6 @@
+import { useAuth } from '../../context/AuthContext'
+import { ROLES } from '../../utils/constants'
+import { filterByFacultyCourses, filterByStudent } from '../../utils/roleAccess'
 import CrudModule, { Badge } from '../../components/common/CrudModule'
 
 const columns = [
@@ -26,10 +29,24 @@ const formFields = [
 ]
 
 export default function ResultsPage() {
+  const { user } = useAuth()
+  const isStudent = user?.role === ROLES.STUDENT
+
+  const dataFilter = (items, { user: u, data }) => {
+    if (u?.role === ROLES.STUDENT) {
+      return filterByStudent(items, 'studentId', u)
+    }
+    if (u?.role === ROLES.FACULTY) {
+      const courseIds = data.courses.filter((c) => c.instructorId === u.facultyId).map((c) => c.id)
+      return items.filter((r) => courseIds.includes(r.courseId))
+    }
+    return items
+  }
+
   return (
     <CrudModule
       title="Results"
-      subtitle="View and manage examination results"
+      subtitle={isStudent ? 'View your examination results' : 'View and manage examination results'}
       collection="results"
       entityName="Result"
       columns={columns}
@@ -37,6 +54,9 @@ export default function ResultsPage() {
       filters={filters}
       formFields={formFields}
       defaultValues={{ status: 'pass', totalMarks: 100 }}
+      sortBy="studentName"
+      dataFilter={dataFilter}
+      readOnly={isStudent}
     />
   )
 }

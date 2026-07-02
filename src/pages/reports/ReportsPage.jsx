@@ -9,8 +9,7 @@ import StatsCard from '../../components/common/StatsCard'
 import { PageLoader } from '../../components/common/Loader'
 import BarChartComponent from '../../components/charts/BarChart'
 import PieChartComponent from '../../components/charts/PieChart'
-import LineChartComponent from '../../components/charts/LineChart'
-import { formatCurrency } from '../../utils/helpers'
+import { formatCurrency, CHART_COLORS } from '../../utils/helpers'
 
 const reportTypes = [
   { id: 'enrollment', label: 'Enrollment Report', icon: FiUsers, color: 'primary' },
@@ -37,7 +36,7 @@ export default function ReportsPage() {
 
   const enrollmentData = data.departments.map((d) => ({
     name: d.code,
-    value: d.studentCount,
+    value: data.students.filter((s) => s.departmentId === d.id).length,
   }))
 
   const attendanceData = [
@@ -63,6 +62,7 @@ export default function ReportsPage() {
   ]
 
   const totalCollected = data.fees.reduce((s, f) => s + f.paidAmount, 0)
+  const chartColors = [CHART_COLORS.primary, CHART_COLORS.warning, CHART_COLORS.danger, CHART_COLORS.secondary]
 
   return (
     <div className="space-y-6">
@@ -74,7 +74,7 @@ export default function ReportsPage() {
         <StatsCard title="Total Students" value={data.students.length} icon={FiUsers} color="primary" />
         <StatsCard title="Total Faculty" value={data.faculty.length} icon={FiUsers} color="success" />
         <StatsCard title="Fee Collected" value={formatCurrency(totalCollected)} icon={FiDollarSign} color="warning" />
-        <StatsCard title="Pass Rate" value={`${Math.round((data.results.filter((r) => r.status === 'pass').length / data.results.length) * 100)}%`} icon={FiBarChart2} color="purple" />
+        <StatsCard title="Pass Rate" value={`${Math.round((data.results.filter((r) => r.status === 'pass').length / (data.results.length || 1)) * 100)}%`} icon={FiBarChart2} color="purple" />
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -88,7 +88,7 @@ export default function ReportsPage() {
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all border ${
                 activeReport === rt.id
                   ? 'bg-primary text-white border-primary'
-                  : 'bg-card border-border text-text-secondary hover:border-primary'
+                  : 'bg-card border-border text-text-secondary hover:border-primary hover:bg-blue-50 dark:hover:bg-blue-900/10'
               }`}
             >
               <Icon size={16} /> {rt.label}
@@ -101,7 +101,7 @@ export default function ReportsPage() {
         {activeReport === 'enrollment' && (
           <>
             <CardHeader title="Enrollment by Department" subtitle="Student count per department" />
-            <BarChartComponent data={enrollmentData} height={350} />
+            <BarChartComponent data={enrollmentData} height={350} color={CHART_COLORS.primary} />
           </>
         )}
         {activeReport === 'attendance' && (
@@ -111,8 +111,8 @@ export default function ReportsPage() {
               data={attendanceData}
               xKey="name"
               bars={[
-                { dataKey: 'present', fill: '#22C55E', name: 'Present' },
-                { dataKey: 'absent', fill: '#EF4444', name: 'Absent' },
+                { dataKey: 'present', fill: CHART_COLORS.success, name: 'Present' },
+                { dataKey: 'absent', fill: CHART_COLORS.danger, name: 'Absent' },
               ]}
               height={350}
             />
@@ -120,14 +120,14 @@ export default function ReportsPage() {
         )}
         {activeReport === 'fees' && (
           <>
-            <CardHeader title="Fee Collection Status" subtitle="Payment status distribution" />
-            <PieChartComponent data={feeData} height={350} />
+            <CardHeader title="Fee Collection Status" subtitle="Payment status distribution (₹)" />
+            <PieChartComponent data={feeData} height={350} colors={chartColors} />
           </>
         )}
         {activeReport === 'academic' && (
           <>
             <CardHeader title="Grade Distribution" subtitle="Overall academic performance" />
-            <BarChartComponent data={gradeData} height={350} color="#8B5CF6" />
+            <BarChartComponent data={gradeData} height={350} color={CHART_COLORS.purple} />
           </>
         )}
       </Card>

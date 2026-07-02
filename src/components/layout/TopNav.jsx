@@ -40,13 +40,12 @@ export default function TopNav({ onMenuClick, sidebarCollapsed, breadcrumbs = []
 
   return (
     <header
-      className="sticky top-0 z-30 h-16 bg-card/80 glass border-b border-border flex items-center px-4 lg:px-6 gap-4"
-      style={{ marginLeft: sidebarCollapsed ? 80 : 260 }}
+      className="sticky top-0 z-30 h-16 bg-card/80 glass border-b border-border flex items-center px-4 lg:px-8 gap-4 w-full"
     >
       <button
         type="button"
         onClick={onMenuClick}
-        className="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-700 text-text-secondary"
+        className="lg:hidden p-2 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/20 text-text-secondary transition-colors"
       >
         <FiMenu size={20} />
       </button>
@@ -72,13 +71,13 @@ export default function TopNav({ onMenuClick, sidebarCollapsed, breadcrumbs = []
         </nav>
       )}
 
-      <div className="flex-1 max-w-md ml-auto hidden sm:block">
-        <div className="relative">
+      <div className="flex-1 hidden sm:block">
+        <div className="relative max-w-2xl">
           <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary" />
           <input
             type="text"
             placeholder="Search students, courses, faculty..."
-            className="w-full pl-10 pr-4 py-2 rounded-xl border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 transition-shadow"
           />
         </div>
       </div>
@@ -87,7 +86,7 @@ export default function TopNav({ onMenuClick, sidebarCollapsed, breadcrumbs = []
         <button
           type="button"
           onClick={toggleTheme}
-          className="p-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-slate-700 text-text-secondary transition-colors"
+          className="p-2.5 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/20 text-text-secondary transition-colors"
           aria-label="Toggle dark mode"
         >
           {darkMode ? <FiSun size={18} /> : <FiMoon size={18} />}
@@ -97,7 +96,7 @@ export default function TopNav({ onMenuClick, sidebarCollapsed, breadcrumbs = []
           <button
             type="button"
             onClick={() => setShowNotifications(!showNotifications)}
-            className="relative p-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-slate-700 text-text-secondary transition-colors"
+            className="relative p-2.5 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/20 text-text-secondary transition-colors"
           >
             <FiBell size={18} />
             {unreadCount > 0 && (
@@ -150,7 +149,7 @@ export default function TopNav({ onMenuClick, sidebarCollapsed, breadcrumbs = []
           <button
             type="button"
             onClick={() => setShowProfile(!showProfile)}
-            className="flex items-center gap-2 p-1.5 pr-3 rounded-xl hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors"
+            className="flex items-center gap-2 p-1.5 pr-3 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
           >
             <Avatar name={user?.name} size="sm" />
             <div className="hidden md:block text-left">

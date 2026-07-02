@@ -19,9 +19,10 @@ import {
 } from './generators'
 
 const departments = generateDepartments()
-const faculty = generateFaculty(departments, 30)
-const students = generateStudents(departments, 100)
-const courses = generateCourses(departments, faculty, 50)
+const faculty = generateFaculty(departments, 20)
+const students = generateStudents(departments, 20)
+const courses = generateCourses(departments, faculty, 15)
+const exams = generateExams(courses)
 
 export const mockData = {
   departments,
@@ -29,10 +30,10 @@ export const mockData = {
   students,
   courses,
   attendance: generateAttendance(students, courses),
-  timetable: generateTimetable(courses, faculty),
-  assignments: generateAssignments(courses, students),
-  exams: generateExams(courses),
-  results: generateResults(students, courses, generateExams(courses)),
+  timetable: generateTimetable(courses),
+  assignments: generateAssignments(courses, faculty),
+  exams,
+  results: generateResults(students, courses, exams),
   fees: generateFees(students),
   library: generateLibrary(students, faculty),
   hostel: generateHostel(students),

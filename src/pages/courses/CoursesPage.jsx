@@ -1,5 +1,6 @@
+import { useAuth } from '../../context/AuthContext'
+import { ROLES, DEPARTMENTS, STATUS_OPTIONS } from '../../utils/constants'
 import CrudModule, { Badge } from '../../components/common/CrudModule'
-import { DEPARTMENTS } from '../../utils/constants'
 
 const columns = [
   { key: 'code', label: 'Code' },
@@ -13,7 +14,7 @@ const columns = [
 
 const filters = [
   { key: 'department', label: 'Department', options: DEPARTMENTS.map((d) => ({ value: d, label: d })) },
-  { key: 'status', label: 'Status', options: [{ value: 'active', label: 'Active' }, { value: 'scheduled', label: 'Scheduled' }, { value: 'completed', label: 'Completed' }] },
+  { key: 'status', label: 'Status', options: STATUS_OPTIONS.filter((s) => ['active', 'completed', 'inactive'].includes(s.value)).map((s) => ({ value: s.value, label: s.label })) },
 ]
 
 const formFields = [
@@ -27,14 +28,30 @@ const formFields = [
   { name: 'capacity', label: 'Capacity', type: 'number' },
   { name: 'schedule', label: 'Schedule' },
   { name: 'room', label: 'Room' },
-  { name: 'status', label: 'Status', type: 'select', options: [{ value: 'active', label: 'Active' }, { value: 'scheduled', label: 'Scheduled' }, { value: 'completed', label: 'Completed' }] },
+  { name: 'status', label: 'Status', type: 'select', options: STATUS_OPTIONS.filter((s) => ['active', 'completed', 'inactive'].includes(s.value)).map((s) => ({ value: s.value, label: s.label })) },
 ]
 
 export default function CoursesPage() {
+  const { user } = useAuth()
+  const isStudent = user?.role === ROLES.STUDENT
+
+  const dataFilter = (items, { user: u, data }) => {
+    if (u?.role === ROLES.FACULTY) {
+      return items.filter((c) => c.instructorId === u.facultyId || c.instructor === u.name)
+    }
+    if (u?.role === ROLES.STUDENT) {
+      const student = data.students.find((s) => s.id === u.studentId)
+      if (student) {
+        return items.filter((c) => c.departmentId === student.departmentId)
+      }
+    }
+    return items
+  }
+
   return (
     <CrudModule
       title="Courses"
-      subtitle="Manage academic courses and curriculum"
+      subtitle={isStudent ? 'Your enrolled department courses' : 'Manage academic courses and curriculum'}
       collection="courses"
       entityName="Course"
       columns={columns}
@@ -42,6 +59,9 @@ export default function CoursesPage() {
       filters={filters}
       formFields={formFields}
       defaultValues={{ status: 'active', credits: 3, capacity: 60, enrolled: 0 }}
+      sortBy="title"
+      dataFilter={dataFilter}
+      readOnly={isStudent}
     />
   )
 }

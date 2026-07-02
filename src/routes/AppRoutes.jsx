@@ -41,18 +41,18 @@ export default function AppRoutes() {
                 <Route path="/faculty" element={<ProtectedRoute roles={[ROLES.ADMIN]}><FacultyPage /></ProtectedRoute>} />
                 <Route path="/departments" element={<ProtectedRoute roles={[ROLES.ADMIN]}><DepartmentsPage /></ProtectedRoute>} />
                 <Route path="/courses" element={<ProtectedRoute roles={[ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT]}><CoursesPage /></ProtectedRoute>} />
-                <Route path="/attendance" element={<AttendancePage />} />
+                <Route path="/attendance" element={<ProtectedRoute roles={[ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT]}><AttendancePage /></ProtectedRoute>} />
                 <Route path="/timetable" element={<ProtectedRoute roles={[ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT]}><TimetablePage /></ProtectedRoute>} />
                 <Route path="/assignments" element={<ProtectedRoute roles={[ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT]}><AssignmentsPage /></ProtectedRoute>} />
                 <Route path="/examination" element={<ProtectedRoute roles={[ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT]}><ExaminationPage /></ProtectedRoute>} />
-                <Route path="/results" element={<ResultsPage />} />
-                <Route path="/fees" element={<ProtectedRoute roles={[ROLES.ADMIN, ROLES.STUDENT, ROLES.PARENT]}><FeesPage /></ProtectedRoute>} />
-                <Route path="/library" element={<ProtectedRoute roles={[ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT]}><LibraryPage /></ProtectedRoute>} />
-                <Route path="/hostel" element={<ProtectedRoute roles={[ROLES.ADMIN, ROLES.STUDENT]}><HostelPage /></ProtectedRoute>} />
-                <Route path="/transport" element={<ProtectedRoute roles={[ROLES.ADMIN, ROLES.STUDENT]}><TransportPage /></ProtectedRoute>} />
-                <Route path="/events" element={<EventsPage />} />
+                <Route path="/results" element={<ProtectedRoute roles={[ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT]}><ResultsPage /></ProtectedRoute>} />
+                <Route path="/fees" element={<ProtectedRoute roles={[ROLES.ADMIN, ROLES.STUDENT]}><FeesPage /></ProtectedRoute>} />
+                <Route path="/library" element={<ProtectedRoute roles={[ROLES.ADMIN]}><LibraryPage /></ProtectedRoute>} />
+                <Route path="/hostel" element={<ProtectedRoute roles={[ROLES.ADMIN]}><HostelPage /></ProtectedRoute>} />
+                <Route path="/transport" element={<ProtectedRoute roles={[ROLES.ADMIN]}><TransportPage /></ProtectedRoute>} />
+                <Route path="/events" element={<ProtectedRoute roles={[ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT]}><EventsPage /></ProtectedRoute>} />
                 <Route path="/reports" element={<ProtectedRoute roles={[ROLES.ADMIN]}><ReportsPage /></ProtectedRoute>} />
-                <Route path="/profile" element={<ProfilePage />} />
+                <Route path="/profile" element={<ProtectedRoute roles={[ROLES.STUDENT]}><ProfilePage /></ProtectedRoute>} />
                 <Route path="/settings" element={<SettingsPage />} />
               </Route>
 

@@ -2,30 +2,30 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   FiHome, FiUsers, FiUserCheck, FiBook, FiBookOpen, FiCalendar,
-  FiClipboard, FiFileText, FiAward, FiDollarSign, FiArchive,
-  FiTruck, FiBell, FiBarChart2, FiSettings, FiChevronLeft,
-  FiChevronRight, FiGrid, FiClock, FiMapPin,
+  FiClipboard, FiFileText, FiAward, FiDollarSign,
+  FiBell, FiBarChart2, FiSettings, FiChevronLeft,
+  FiChevronRight, FiGrid, FiClock,
 } from 'react-icons/fi'
 import { cn } from '../../utils/helpers'
 import { ROLES } from '../../utils/constants'
 
 const navItems = [
-  { path: '/dashboard', label: 'Dashboard', icon: FiHome, roles: [ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT, ROLES.PARENT] },
+  { path: '/dashboard', label: 'Dashboard', icon: FiHome, roles: [ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT] },
   { path: '/students', label: 'Students', icon: FiUsers, roles: [ROLES.ADMIN] },
   { path: '/faculty', label: 'Faculty', icon: FiUserCheck, roles: [ROLES.ADMIN] },
   { path: '/departments', label: 'Departments', icon: FiGrid, roles: [ROLES.ADMIN] },
   { path: '/courses', label: 'Courses', icon: FiBook, roles: [ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT] },
-  { path: '/attendance', label: 'Attendance', icon: FiClipboard, roles: [ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT, ROLES.PARENT] },
+  { path: '/attendance', label: 'Attendance', icon: FiClipboard, roles: [ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT] },
   { path: '/timetable', label: 'Timetable', icon: FiClock, roles: [ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT] },
   { path: '/assignments', label: 'Assignments', icon: FiFileText, roles: [ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT] },
   { path: '/examination', label: 'Examination', icon: FiAward, roles: [ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT] },
-  { path: '/results', label: 'Results', icon: FiBarChart2, roles: [ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT, ROLES.PARENT] },
-  { path: '/fees', label: 'Fee Management', icon: FiDollarSign, roles: [ROLES.ADMIN, ROLES.STUDENT, ROLES.PARENT] },
-  { path: '/library', label: 'Library', icon: FiBookOpen, roles: [ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT] },
-//  { path: '/transport', label: 'Transport', icon: FiTruck, roles: [ROLES.ADMIN, ROLES.STUDENT] },
-  { path: '/events', label: 'Events & Notices', icon: FiBell, roles: [ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT, ROLES.PARENT] },
+  { path: '/results', label: 'Results', icon: FiBarChart2, roles: [ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT] },
+  { path: '/fees', label: 'Fee Management', icon: FiDollarSign, roles: [ROLES.ADMIN, ROLES.STUDENT] },
+  { path: '/library', label: 'Library', icon: FiBookOpen, roles: [ROLES.ADMIN] },
+  { path: '/events', label: 'Events & Notices', icon: FiBell, roles: [ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT] },
   { path: '/reports', label: 'Reports', icon: FiBarChart2, roles: [ROLES.ADMIN] },
-  { path: '/settings', label: 'Settings', icon: FiSettings, roles: [ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT, ROLES.PARENT] },
+  { path: '/profile', label: 'Profile', icon: FiUsers, roles: [ROLES.STUDENT] },
+  { path: '/settings', label: 'Settings', icon: FiSettings, roles: [ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT] },
 ]
 
 export default function Sidebar({ collapsed, onToggle, userRole }) {

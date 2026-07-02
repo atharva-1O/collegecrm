@@ -1,6 +1,6 @@
 import CrudModule, { Badge } from '../../components/common/CrudModule'
 import Avatar from '../../components/common/Avatar'
-import { DEPARTMENTS } from '../../utils/constants'
+import { DEPARTMENTS, STATUS_OPTIONS } from '../../utils/constants'
 
 const columns = [
   {
@@ -11,7 +11,7 @@ const columns = [
         <Avatar name={row.name} size="sm" />
         <div>
           <p className="font-medium">{row.name}</p>
-          <p className="text-xs text-text-secondary">{row.rollNo}</p>
+          <p className="text-xs text-text-secondary">{row.rollNo} · {row.id}</p>
         </div>
       </div>
     ),
@@ -32,11 +32,7 @@ const filters = [
   {
     key: 'status',
     label: 'Status',
-    options: [
-      { value: 'active', label: 'Active' },
-      { value: 'inactive', label: 'Inactive' },
-      { value: 'pending', label: 'Pending' },
-    ],
+    options: STATUS_OPTIONS.map((s) => ({ value: s.value, label: s.label })),
   },
 ]
 
@@ -49,21 +45,22 @@ const formFields = [
   { name: 'year', label: 'Year', type: 'number', required: true },
   { name: 'semester', label: 'Semester', type: 'number' },
   { name: 'gpa', label: 'GPA' },
-  { name: 'status', label: 'Status', type: 'select', options: [{ value: 'active', label: 'Active' }, { value: 'inactive', label: 'Inactive' }, { value: 'pending', label: 'Pending' }] },
+  { name: 'status', label: 'Status', type: 'select', options: STATUS_OPTIONS.map((s) => ({ value: s.value, label: s.label })) },
 ]
 
 export default function StudentsPage() {
   return (
     <CrudModule
       title="Student Management"
-      subtitle="Manage all enrolled students"
+      subtitle="Manage all enrolled students (sorted A→Z)"
       collection="students"
       entityName="Student"
       columns={columns}
-      searchFields={['name', 'email', 'rollNo', 'department']}
+      searchFields={['name', 'email', 'rollNo', 'department', 'id']}
       filters={filters}
       formFields={formFields}
       defaultValues={{ status: 'active', year: 1, semester: 1 }}
+      sortBy="name"
     />
   )
 }

@@ -2,54 +2,43 @@ export const ROLES = {
   ADMIN: 'admin',
   FACULTY: 'faculty',
   STUDENT: 'student',
-  PARENT: 'parent',
 }
 
 export const ROLE_LABELS = {
   admin: 'Administrator',
   faculty: 'Faculty',
   student: 'Student',
-  parent: 'Parent',
 }
 
 export const MOCK_USERS = [
   {
-    id: 'u1',
+    id: 'ADM1000',
     email: 'admin@gmail.com',
     password: '123456',
     role: ROLES.ADMIN,
-    name: 'Dr. Sarah Mitchell',
+    name: 'Dr. Ananya Desai',
     avatar: null,
     department: 'Administration',
   },
   {
-    id: 'u2',
+    id: 'FAC1000',
     email: 'faculty@gmail.com',
     password: '123456',
     role: ROLES.FACULTY,
-    name: 'Prof. James Anderson',
+    name: 'Prof. Rajesh Kumar',
     avatar: null,
-    department: 'Computer Science',
-    facultyId: 'FAC001',
+    department: 'Computer Science & Engineering',
+    facultyId: 'FAC1000',
   },
   {
-    id: 'u3',
+    id: 'STU1000',
     email: 'student@gmail.com',
     password: '123456',
     role: ROLES.STUDENT,
-    name: 'Emily Rodriguez',
+    name: 'Priya Sharma',
     avatar: null,
-    department: 'Computer Science',
-    studentId: 'STU001',
-  },
-  {
-    id: 'u4',
-    email: 'parent@gmail.com',
-    password: '123456',
-    role: ROLES.PARENT,
-    name: 'Michael Rodriguez',
-    avatar: null,
-    childId: 'STU001',
+    department: 'Computer Science & Engineering',
+    studentId: 'STU1000',
   },
 ]
 
@@ -57,26 +46,30 @@ export const STORAGE_KEYS = {
   AUTH: 'educrm_auth',
   THEME: 'educrm_theme',
   SIDEBAR: 'educrm_sidebar_collapsed',
+  SETTINGS: 'educrm_settings',
 }
 
 export const STATUS_OPTIONS = [
-  { value: 'active', label: 'Active', color: 'success' },
-  { value: 'inactive', label: 'Inactive', color: 'secondary' },
+  { value: 'active', label: 'Active', color: 'primary' },
+  { value: 'completed', label: 'Completed', color: 'success' },
   { value: 'pending', label: 'Pending', color: 'warning' },
-  { value: 'suspended', label: 'Suspended', color: 'danger' },
+  { value: 'inactive', label: 'Inactive', color: 'secondary' },
+  { value: 'cancelled', label: 'Cancelled', color: 'danger' },
 ]
 
 export const DEPARTMENTS = [
-  'Computer Science',
-  'Electrical Engineering',
+  'Computer Science & Engineering',
+  'Electronics & Communication',
   'Mechanical Engineering',
   'Civil Engineering',
-  'Business Administration',
-  'Mathematics',
-  'Physics',
-  'Chemistry',
-  'Biology',
-  'English Literature',
+  'Master of Business Administration',
+]
+
+export const ASSIGNMENT_STATUSES = [
+  { value: 'pending', label: 'Pending', color: 'warning' },
+  { value: 'in_progress', label: 'In Progress', color: 'primary' },
+  { value: 'submitted', label: 'Submitted', color: 'success' },
+  { value: 'reviewed', label: 'Reviewed', color: 'success' },
 ]
 
 export const ITEMS_PER_PAGE = 10

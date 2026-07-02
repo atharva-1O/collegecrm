@@ -10,8 +10,12 @@ import {
   ResponsiveContainer,
   Legend,
 } from 'recharts'
+import { useTheme } from '../../context/ThemeContext'
+import { getChartTheme } from '../../utils/helpers'
 
 export default function LineChartComponent({ data, lines = [], xKey = 'name', height = 300 }) {
+  const { darkMode } = useTheme()
+  const theme = getChartTheme(darkMode)
   const [animated, setAnimated] = useState(false)
 
   useEffect(() => {
@@ -32,17 +36,18 @@ export default function LineChartComponent({ data, lines = [], xKey = 'name', he
     >
       <ResponsiveContainer width="100%" height="100%">
         <ReLineChart data={data} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" vertical={false} />
-          <XAxis dataKey={xKey} tick={{ fontSize: 12, fill: '#6B7280' }} axisLine={false} tickLine={false} />
-          <YAxis tick={{ fontSize: 12, fill: '#6B7280' }} axisLine={false} tickLine={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke={theme.grid} vertical={false} />
+          <XAxis dataKey={xKey} tick={{ fontSize: 12, fill: theme.tick }} axisLine={false} tickLine={false} />
+          <YAxis tick={{ fontSize: 12, fill: theme.tick }} axisLine={false} tickLine={false} />
           <Tooltip
             contentStyle={{
-              background: '#fff',
-              border: '1px solid #E5E7EB',
+              background: theme.tooltipBg,
+              border: `1px solid ${theme.tooltipBorder}`,
               borderRadius: '12px',
+              color: theme.tooltipText,
             }}
           />
-          {defaultLines.length > 1 && <Legend />}
+          {defaultLines.length > 1 && <Legend wrapperStyle={{ color: theme.tick }} />}
           {defaultLines.map((line) => (
             <Line
               key={line.dataKey}

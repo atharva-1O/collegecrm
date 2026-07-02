@@ -64,7 +64,7 @@ export default function Table({ columns, data, onRowClick, loading, emptyMessage
               transition={{ delay: index * 0.03 }}
               className={cn(
                 'border-t border-border transition-colors',
-                onRowClick && 'cursor-pointer hover:bg-primary/5'
+                onRowClick && 'cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/10'
               )}
               onClick={() => onRowClick?.(row)}
             >
